@@ -1,7 +1,7 @@
 # PROMPTS.md — AI usage disclosure
 
 **Tool:** Claude (Anthropic), web chat, frontend-design skill enabled.
-**Builder:** Kavisha Srivastava
+**Builder:** Kuku Coders
 
 ## 1. Brief
 Uploaded a full ABTalks redesign spec (auth, dashboard, talk pages, empty states, full responsiveness — ~18 sections). Scope was too large for one pass, so I had Claude ask where to start instead of guessing. Chose: Landing + Dashboard, extending my real ABTalks site.
