@@ -10,7 +10,7 @@ Uploaded a full ABTalks redesign spec (auth, dashboard, talk pages, empty states
 Gave Claude `abtalks.in` to pull real brand context (track names, member/project stats). It intentionally did not copy the site's real testimonials/photos/logo — wrote original placeholder content instead to avoid misattribution.
 
 ## 3. Build
-Claude proposed the design: a streak heatmap as the signature element (empty on landing, fills in on dashboard), Space Grotesk / Inter / JetBrains Mono type system. Built one self-contained `abtalks-prototype.html` with landing + dashboard, a "journey stage" switcher (New/Active/Long-term) to demo progressive personalization, and `window.storage` so demo actions persist across reloads.
+Claude proposed the design: a streak heatmap as the signature element (empty on landing, fills in on dashboard), with a Space Grotesk / Inter / JetBrains Mono type system. Built the AB-Talks redesign with a landing page and dashboard, including a “journey stage” switcher (New/Active/Long-term) to demonstrate progressive personalization. Used browser `localStorage` so demo actions persist across page reloads.
 
 ## 4. Mobile pass
 Prompt: "phone layout." Claude audited the existing CSS itself, caught two real bugs (sidebar had no mobile fallback, heatmap used a hard-coded column count that broke at 390px), and fixed both — hamburger nav + bottom tab bar + fluid heatmap grid.
