@@ -3,7 +3,7 @@
 Landing page + personalized dashboard redesign for [ABTalks](https://www.abtalks.in), built for the ABTalks Vibe Code Hackathon.
 
 **Live demo:** TODO
-**AI usage log:** [PROMPTS.md](./PROMPTS.md)
+**AI usage log:** [PROMPTS.md](./PROMPT.md)
 
 ## What this is
 
