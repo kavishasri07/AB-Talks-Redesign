@@ -29,9 +29,6 @@ cd AB-Talks-Redesign
 npx serve .
 ```
 
-## Not built yet
-
-Auth flow and talk browsing/detail pages — TODO.
 
 ## Credits
 
