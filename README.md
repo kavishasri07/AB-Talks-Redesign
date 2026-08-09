@@ -2,7 +2,7 @@
 
 Landing page + personalized dashboard redesign for [ABTalks](https://www.abtalks.in), built for the ABTalks Vibe Code Hackathon.
 
-**Live demo:** TODO
+**https://ab-talks-redesign-snowy.vercel.app/**
 **AI usage log:** [PROMPT.md](./PROMPT.md)
 
 ## What this is
