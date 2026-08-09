@@ -3,191 +3,271 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Day 12 — ABTalks</title>
-<meta name="description" content="Day 12 of the ABTalks 60-day build challenge: build a protected route wrapper.">
+<title>Dashboard — ABTalks</title>
+<meta name="description" content="Track your 60-day streak, today's task, and cohort standing on ABTalks.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0E13'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23FFB648'/%3E%3C/svg%3E">
-<meta property="og:title" content="Day 12 — ABTalks">
-<meta property="og:description" content="Build a protected route wrapper — Day 12 of the ABTalks 60-day build challenge.">
+<meta property="og:title" content="Dashboard — ABTalks">
+<meta property="og:description" content="Track your 60-day streak, today's task, and cohort standing.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css">
 <style>
-  .backrow{ display:flex; align-items:center; gap:10px; padding:16px 20px 4px; }
-  .backrow a{ text-decoration:none; color:var(--paper-dim); font-size:13px; display:flex; align-items:center; gap:6px; }
+  .scenario-bar{ display:flex; gap:6px; overflow-x:auto; padding:2px 20px 4px; }
+  .scenario-bar button{
+    font-family:var(--mono); font-size:11px; white-space:nowrap;
+    background:var(--ink-raised); border:1px solid var(--ink-line); color:var(--paper-dim);
+    padding:7px 12px; border-radius:999px; cursor:pointer;
+  }
+  .scenario-bar button.active{ color:var(--ink); background:var(--lamp); border-color:var(--lamp); font-weight:700; }
 
-  .day-head{ padding:6px 20px 4px; }
-  .day-head h1{ font-size:22px; margin:8px 0 10px; }
-  .day-meta{ display:flex; gap:8px; flex-wrap:wrap; }
+  .streak-card{
+    position:relative; overflow:hidden;
+    background:radial-gradient(120% 140% at 15% 0%, var(--lamp-dim) 0%, var(--ink-raised) 55%);
+  }
+  .streak-num{ font-size:56px; line-height:1; }
+  .streak-flame{ font-size:22px; }
+  .freeze-note{ display:flex; gap:8px; align-items:flex-start; margin-top:14px; padding-top:14px; border-top:1px solid var(--ink-line); }
+  .freeze-note .ic{ font-family:var(--mono); font-size:14px; color:var(--lamp); }
+  .freeze-note p{ margin:0; font-size:12.5px; color:var(--paper-dim); }
 
-  .brief{ font-size:14.5px; color:var(--paper-dim); }
+  .task-card{ display:flex; flex-direction:column; gap:10px; }
+  .task-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .task-title{ font-size:17px; margin:2px 0 4px; }
+  .task-brief{ font-size:13.5px; color:var(--paper-dim); margin:0; }
 
-  .tasklist{ list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:10px; }
-  .tasklist li{ display:flex; gap:10px; align-items:flex-start; font-size:14px; }
-  .tasklist .box{ width:18px; height:18px; border:1.5px solid var(--ink-line); border-radius:5px; margin-top:2px; flex:none; }
+  .progress-head{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px; }
+  .bar-outer{ height:8px; border-radius:99px; background:var(--ink-line); overflow:hidden; margin-top:14px; }
+  .bar-inner{ height:100%; background:var(--signal); border-radius:99px; }
 
-  .resource{ display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--ink-line); font-size:13.5px; text-decoration:none; color:var(--paper); }
-  .resource:last-child{ border-bottom:none; }
-  .resource .go{ color:var(--paper-dim); }
+  .badge-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+  .badge{ border:1px solid var(--ink-line); border-radius:12px; padding:12px; }
+  .badge.locked{ opacity:0.55; }
+  .badge .ic{ font-size:18px; }
+  .badge .lbl{ font-size:12px; margin-top:6px; font-weight:600; }
+  .badge .sub{ font-size:10.5px; color:var(--paper-dim); font-family:var(--mono); margin-top:2px; }
 
-  .field{ display:flex; flex-direction:column; gap:6px; }
-  .field .err{ font-size:11.5px; color:var(--flag); min-height:14px; }
-  .field.invalid input{ border-color:var(--flag); }
+  .empty-state{ text-align:center; padding:26px 12px; }
+  .empty-state .glyph{ font-size:26px; margin-bottom:8px; }
+  .empty-state h3{ font-size:15px; margin-bottom:6px; }
+  .empty-state p{ font-size:13px; color:var(--paper-dim); margin:0 0 14px; }
 
-  .success{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; padding:8px 4px 4px; }
-  .success .ic{ font-size:30px; }
-  .success h3{ font-size:16px; }
-  .success p{ margin:0; font-size:13px; color:var(--paper-dim); }
-  .proof-line{ display:flex; align-items:center; gap:8px; width:100%; background:var(--ink-raised-2); border:1px solid var(--ink-line); border-radius:10px; padding:10px 12px; font-size:12.5px; text-align:left; word-break:break-all; }
+  .missed-banner{ display:flex; gap:10px; align-items:flex-start; }
+  .missed-banner .ic{ font-size:18px; }
+  .missed-banner h3{ font-size:14px; margin-bottom:4px; color:var(--flag); }
+  .missed-banner p{ margin:0; font-size:12.5px; color:var(--paper-dim); }
 </style>
 </head>
 <body>
 <div class="shell">
 
-  <div class="backrow">
-    <a href="/dashboard">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
-      Dashboard
-    </a>
+  <div class="topbar">
+    <a class="brand" href="/"><span class="dot"></span> ABTalks</a>
+    <div class="avatar" id="avatarInitials">AR</div>
   </div>
 
-  <div class="day-head">
-    <span class="eyebrow">Day 12 of 60 · Full-Stack Web</span>
-    <h1>Build a protected route wrapper</h1>
-    <div class="day-meta">
-      <span class="pill lamp">⏱ 45 min</span>
-      <span class="pill" id="statusPill">Pending submission</span>
-    </div>
+  <!-- Reviewer aid: swap the mocked state without leaving /dashboard,
+       so first-day, missed-day and empty-profile edge cases are all
+       inspectable on this one route. Default = "In progress". -->
+  <div class="scenario-bar" role="tablist" aria-label="Preview a different dashboard state">
+    <button data-scenario="progress" class="active">▶ In progress (default)</button>
+    <button data-scenario="day1">Day 1 · no streak yet</button>
+    <button data-scenario="missed">Missed yesterday</button>
   </div>
 
-  <main class="section stack">
-
-    <div class="card">
-      <span class="eyebrow">The brief</span>
-      <p class="brief">Most student projects leak private pages to logged-out users. Today you'll fix that properly instead of hiding a button and calling it done.</p>
-    </div>
-
-    <div class="card">
-      <span class="eyebrow">What to build</span>
-      <ul class="tasklist">
-        <li><span class="box"></span><span>Create a &lt;ProtectedRoute&gt; (or middleware, if you're on Next.js) that checks auth state before rendering a page</span></li>
-        <li><span class="box"></span><span>Redirect unauthenticated users to /login and remember where they were headed</span></li>
-        <li><span class="box"></span><span>Add one loading state so the page doesn't flash private content for a frame</span></li>
-        <li><span class="box"></span><span>Write a 3-line note in your README on the approach you chose and why</span></li>
-      </ul>
-    </div>
-
-    <div class="card">
-      <span class="eyebrow">Helpful, not required</span>
-      <div style="margin-top:6px;">
-        <a class="resource" href="#"><span>React Router — protected routes pattern</span><span class="go">↗</span></a>
-        <a class="resource" href="#"><span>Reference repo from a past cohort</span><span class="go">↗</span></a>
-      </div>
-    </div>
-
-    <div class="card" id="submitCard">
-      <span class="eyebrow">Submit your proof</span>
-      <p class="muted" style="font-size:12.5px;margin-top:4px;">Both links go public on your ABTalks profile — this is what keeps the streak honest.</p>
-
-      <form id="proofForm" class="stack" style="margin-top:14px;">
-        <div class="field" id="ghField">
-          <label for="ghInput">GitHub repo or commit</label>
-          <input type="url" id="ghInput" placeholder="https://github.com/you/repo/commit/…" autocomplete="off">
-          <div class="err" id="ghErr"></div>
-        </div>
-        <div class="field" id="liField">
-          <label for="liInput">LinkedIn post</label>
-          <input type="url" id="liInput" placeholder="https://www.linkedin.com/posts/…" autocomplete="off">
-          <div class="err" id="liErr"></div>
-        </div>
-        <button type="submit" class="btn btn-primary" id="submitBtn">Submit Day 12</button>
-      </form>
-
-      <div id="successView" class="success" style="display:none;">
-        <div class="ic">✅</div>
-        <h3>Day 12 locked in</h3>
-        <p>Streak updated to 7 days. This will show as recovered on your dashboard the moment a freeze isn't needed.</p>
-        <div class="proof-line" id="ghShow"></div>
-        <div class="proof-line" id="liShow"></div>
-        <button class="btn btn-ghost btn-sm" id="editBtn" style="margin-top:4px;">Edit submission</button>
-      </div>
-    </div>
-  </main>
+  <main id="app" class="section stack"></main>
 
   <nav class="bottomnav">
-    <a href="/dashboard">
+    <a href="/dashboard" class="active">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
       Dashboard
     </a>
-    <a href="/day/12" class="active">
+    <a href="/day/12">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg>
       Today
     </a>
-    <a href="/dashboard#standing">
+    <a href="#standing" data-scroll="standing">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.7 6.6L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.3-.4z"/></svg>
       Standing
     </a>
   </nav>
 </div>
 
-<script src="../../assets/data.js"></script>
+<script src="../assets/data.js"></script>
 <script>
-const DAY = 12;
-const form = document.getElementById('proofForm');
-const gh = document.getElementById('ghInput');
-const li = document.getElementById('liInput');
-const ghField = document.getElementById('ghField');
-const liField = document.getElementById('liField');
-const statusPill = document.getElementById('statusPill');
-const successView = document.getElementById('successView');
+const D = ABTALKS_DATA;
 
-function isValidUrl(v){
-  try { const u = new URL(v); return u.protocol === 'http:' || u.protocol === 'https:'; }
-  catch(e){ return false; }
+/* ---- scenario definitions (mocked, purely client-side) ---- */
+const SCENARIOS = {
+  progress: {
+    dayNum: D.challenge.today,
+    totalDays: D.challenge.totalDays,
+    streak: D.challenge.streak.current,
+    freezesLeft: D.challenge.streak.freezesTotal - D.challenge.streak.freezesUsed,
+    completed: D.days.filter(d => d.status === 'done' || d.status === 'frozen').length,
+    hadRecovery: true,
+    missedNoFreeze: false,
+    todayTask: D.dayContent[12],
+    todayDone: false,
+    hasRank: true
+  },
+  day1: {
+    dayNum: 1,
+    totalDays: D.challenge.totalDays,
+    streak: 0,
+    freezesLeft: D.challenge.streak.freezesTotal,
+    completed: 0,
+    hadRecovery: false,
+    missedNoFreeze: false,
+    todayTask: { title: "Set up your track repo", estMinutes: 20,
+      brief: "Create the GitHub repo you'll commit to for the next 60 days and make your first commit — even just a README." },
+    todayDone: false,
+    hasRank: false
+  },
+  missed: {
+    dayNum: 12,
+    totalDays: D.challenge.totalDays,
+    streak: 0,
+    freezesLeft: 0,
+    completed: 10,
+    hadRecovery: true,
+    missedNoFreeze: true,
+    todayTask: D.dayContent[12],
+    todayDone: false,
+    hasRank: true
+  }
+};
+
+function pct(n, total){ return Math.round((n/total)*100); }
+
+function renderStrip(scen){
+  const cells = [];
+  for (let i=1;i<=scen.totalDays;i++){
+    let cls = 'upcoming';
+    if (scen.dayNum === 1){
+      cls = (i===1) ? 'today' : 'upcoming';
+    } else if (scen.missedNoFreeze){
+      if (i < 11) cls = (i===7) ? 'frozen' : 'done';
+      else if (i===11) cls = 'missed';
+      else if (i===12) cls = 'today';
+      else cls = 'upcoming';
+    } else {
+      if (i < 12) cls = (i===7) ? 'frozen' : 'done';
+      else if (i===12) cls = 'today';
+      else cls = 'upcoming';
+    }
+    cells.push(`<div class="cell ${cls}"></div>`);
+  }
+  return cells.join('');
 }
 
-function showSuccess(data){
-  form.style.display = 'none';
-  successView.style.display = 'flex';
-  document.getElementById('ghShow').textContent = '🔗 ' + data.gh;
-  document.getElementById('liShow').textContent = '💼 ' + data.li;
-  statusPill.textContent = '✓ submitted';
-  statusPill.classList.remove('lamp');
-  statusPill.classList.add('on');
+function render(key){
+  document.querySelectorAll('.scenario-bar button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.scenario === key);
+  });
+  const s = SCENARIOS[key];
+  const app = document.getElementById('app');
+  const completionPct = pct(s.completed, s.totalDays);
+
+  let html = '';
+
+  html += `<div><span class="eyebrow">Day ${s.dayNum} of ${s.totalDays} · ${D.student.track}</span>
+    <h1 style="font-size:22px;margin-top:6px;">Hey ${D.student.name.split(' ')[0]} 👋</h1></div>`;
+
+  /* missed-day banner (edge case) */
+  if (s.missedNoFreeze){
+    html += `<div class="card missed-banner">
+      <div class="ic">⚠️</div>
+      <div>
+        <h3>Day 11 was missed — both freezes are used</h3>
+        <p>Your streak reset to 0, but Days 1–10 stay on your public log for good. Ship today's task to start a new streak right now.</p>
+      </div>
+    </div>`;
+  }
+
+  /* streak card */
+  html += `<div class="card streak-card">
+    <div class="eyebrow">Current streak</div>
+    <div class="row" style="margin-top:6px;">
+      <span class="streak-num stat-num">${s.streak}</span>
+      <span class="streak-flame">${s.streak > 0 ? '🔥' : '🌱'}</span>
+    </div>
+    <div class="muted" style="font-size:13px;">${s.streak > 0 ? (s.streak===1 ? 'day, and counting' : 'days in a row') : (s.dayNum===1 ? "your streak starts the moment you submit today" : "start fresh today — every streak begins at day 1")}</div>
+    <div class="freeze-note">
+      <div class="ic">❄️</div>
+      <p><strong>${s.freezesLeft} streak freeze${s.freezesLeft===1?'':'s'} left.</strong>
+      ${s.hadRecovery && !s.missedNoFreeze ? ' Day 7 was auto-recovered by a freeze — it still counts.' : (s.missedNoFreeze ? ' None left right now — they refill next cycle.' : ' Miss a day and one covers it automatically, no streak lost.')}</p>
+    </div>
+  </div>`;
+
+  /* today's task */
+  html += `<div class="card task-card">
+    <div class="task-top">
+      <div>
+        <span class="eyebrow">Today's task</span>
+        <h2 class="task-title">${s.todayTask.title}</h2>
+      </div>
+      <span class="pill ${s.todayDone ? 'on' : 'lamp'}">${s.todayDone ? '✓ submitted' : s.todayTask.estMinutes + ' min'}</span>
+    </div>
+    <p class="task-brief">${s.todayTask.brief}</p>
+    <a href="/day/12" class="btn btn-primary">${s.todayDone ? 'View submission' : "Open today's task"}</a>
+  </div>`;
+
+  /* progress */
+  html += `<div class="card">
+    <div class="progress-head">
+      <span class="eyebrow">Progress through the challenge</span>
+      <span class="stat-num" style="font-size:14px;">${s.completed}/${s.totalDays}</span>
+    </div>
+    <div class="strip">${renderStrip(s)}</div>
+    <div class="bar-outer"><div class="bar-inner" style="width:${completionPct}%"></div></div>
+    <div class="row between" style="margin-top:8px;">
+      <span class="muted" style="font-size:12px;">Overall completion</span>
+      <span class="stat-num" style="font-size:13px;color:var(--signal)">${completionPct}%</span>
+    </div>
+  </div>`;
+
+  /* standing / achievements */
+  html += `<div class="card" id="standingCard">
+    <span class="eyebrow">Standing &amp; achievements</span>`;
+
+  if (!s.hasRank){
+    html += `<div class="empty-state">
+      <div class="glyph">📊</div>
+      <h3>No rank yet — and that's normal</h3>
+      <p>Standing unlocks after your first 3 submissions. Right now it's just you and Day 1.</p>
+      <a href="/day/12" class="btn btn-ghost btn-sm">See what today's task asks for</a>
+    </div>`;
+  } else {
+    html += `
+      <div class="row" style="margin-top:10px;">
+        <div>
+          <div class="stat-num" style="font-size:22px;">Top ${100-D.standing.percentile}%</div>
+          <div class="muted" style="font-size:12px;">Rank #${D.standing.rank} of ${D.standing.cohortSize} in your cohort</div>
+        </div>
+      </div>
+      <div class="badge-grid">
+        ${D.standing.badges.map(b => `
+          <div class="badge ${b.earned ? '' : 'locked'}">
+            <div class="ic">${b.earned ? '🏅' : '🔒'}</div>
+            <div class="lbl">${b.label}</div>
+            ${!b.earned && b.progress ? `<div class="sub">${b.progress}</div>` : ''}
+          </div>`).join('')}
+      </div>`;
+  }
+  html += `</div>`;
+
+  app.innerHTML = html;
 }
 
-function loadExisting(){
-  const existing = abtalksSubmission(DAY);
-  if (existing) showSuccess(existing);
-}
-
-form.addEventListener('submit', (e)=>{
-  e.preventDefault();
-  let ok = true;
-  const ghErr = document.getElementById('ghErr');
-  const liErr = document.getElementById('liErr');
-  ghErr.textContent = ''; liErr.textContent = '';
-  ghField.classList.remove('invalid'); liField.classList.remove('invalid');
-
-  if (!gh.value.trim()){ ghErr.textContent = 'Add your GitHub link — this is how we verify the commit.'; ghField.classList.add('invalid'); ok = false; }
-  else if (!isValidUrl(gh.value) || !gh.value.includes('github.com')){ ghErr.textContent = 'That doesn\'t look like a github.com link.'; ghField.classList.add('invalid'); ok = false; }
-
-  if (!li.value.trim()){ liErr.textContent = 'Add your LinkedIn post link — it\'s part of the proof.'; liField.classList.add('invalid'); ok = false; }
-  else if (!isValidUrl(li.value) || !li.value.includes('linkedin.com')){ liErr.textContent = 'That doesn\'t look like a linkedin.com link.'; liField.classList.add('invalid'); ok = false; }
-
-  if (!ok) return;
-
-  const data = { gh: gh.value.trim(), li: li.value.trim(), day: DAY, at: new Date().toISOString() };
-  abtalksSaveSubmission(DAY, data);
-  showSuccess(data);
+document.querySelectorAll('.scenario-bar button').forEach(btn=>{
+  btn.addEventListener('click', ()=> render(btn.dataset.scenario));
+});
+document.querySelectorAll('[data-scroll]').forEach(a=>{
+  a.addEventListener('click', (e)=>{ e.preventDefault(); document.getElementById(a.dataset.scroll).scrollIntoView({behavior:'smooth', block:'center'}); });
 });
 
-document.getElementById('editBtn').addEventListener('click', ()=>{
-  successView.style.display = 'none';
-  form.style.display = 'flex';
-});
-
-loadExisting();
+render('progress');
 </script>
 </body>
 </html>
