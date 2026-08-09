@@ -1,16 +1,3 @@
-/* =========================================================
-   ABTalks — design tokens
-   Palette: late-night desk-lamp session, not corporate-cream.
-   ink        #0B0E13  page background (dim room)
-   ink-raised #12161D  card surface
-   ink-line   #1F2530  hairline borders
-   paper      #ECE9E2  primary text (warm off-white, easy at 1am)
-   paper-dim  #9AA0AC  secondary text
-   lamp       #FFB648  primary accent — the desk-lamp glow
-   signal     #63E6BE  "done / shipped" state (nod to commit-green,
-                        not literal git green)
-   flag       #FF7A6E  missed / attention state (coral, not alarm-red)
-   ========================================================= */
 :root{
   --ink:#0B0E13;
   --ink-raised:#12161D;
