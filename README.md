@@ -4,7 +4,7 @@ Landing page + personalized dashboard redesign for [ABTalks](https://www.abtalks
 
 **Live Deployment** https://ab-talks-redesign-snowy.vercel.app/
 
-**AI usage log:** [PROMPT.md](./PROMPT.md)
+**AI usage log:** [PROMPTS.md](./PROMPTS.md)
 
 ## What this is
 
@@ -41,4 +41,4 @@ npx serve .
 
 ## Credits
 
-Kuku Coders, built with Claude (Anthropic) — see [PROMPTS.md](./PROMPT.md).
+Kuku Coders, built with Claude (Anthropic) — see [PROMPTS.md](./PROMPTS.md).

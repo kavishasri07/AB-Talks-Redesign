@@ -1,6 +1,3 @@
-/* ABTalks — mocked data. No backend, no auth. Edit this file to
-   simulate different students / states. */
-
 const ABTALKS_DATA = {
   student: {
     name: "Ananya Rathi",
