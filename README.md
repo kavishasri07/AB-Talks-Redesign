@@ -35,4 +35,4 @@ Auth flow and talk browsing/detail pages — TODO.
 
 ## Credits
 
-Kavisha Srivastava, built with Claude (Anthropic) — see [PROMPTS.md](./PROMPTS.md).
+Kuku Coders, built with Claude (Anthropic) — see [PROMPTS.md](./PROMPT.md).
