@@ -22,6 +22,14 @@ Consistency beats intensity — so the design makes that visible with a streak h
 
 Plain HTML/CSS/JS, no build step. Fonts: Space Grotesk, Inter, JetBrains Mono.
 
+## Route Map
+
+| Route | Page | Description |
+|---|---|---|
+| `/` | Landing Page | Main AB-Talks landing page |
+| `/dashboard/` | Dashboard | Personalized dashboard and progress |
+| `/day/12/` | Day 12 | Day-specific experience |
+
 ## Running locally
 
 ```bash
