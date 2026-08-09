@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ABTalks — Build in public for 60 days</title>
+<meta name="description" content="A 60-day coding challenge for Indian college students. Build daily, prove it with a commit and a LinkedIn post, and show recruiters a public track record.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .landing-shell{ padding-bottom:120px; }
+  .hero{
+    padding:28px 20px 8px;
+    background:
+      radial-gradient(120% 90% at 50% -10%, var(--lamp-dim) 0%, transparent 60%),
+      var(--ink);
+  }
+  .hero h1{ font-size:34px; line-height:1.08; margin:14px 0 10px; }
+  .hero h1 span{ color:var(--lamp) }
+  .hero p{ color:var(--paper-dim); font-size:15.5px; max-width:34ch; }
+
+  .strip-hero{ margin:22px 0 6px; }
+  .strip-hero .strip{ grid-template-columns:repeat(20,1fr); gap:3px; }
+  .strip-hero .cell{ border-radius:2px; }
+  .strip-caption{ display:flex; justify-content:space-between; font-family:var(--mono); font-size:10.5px; color:var(--paper-dim); margin-top:6px; }
+
+  .steps{ counter-reset:step; }
+  .step{ display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--ink-line); }
+  .step:last-child{ border-bottom:none; }
+  .step .num{ font-family:var(--mono); font-weight:700; color:var(--lamp); font-size:13px; padding-top:2px; min-width:22px; }
+  .step h3{ font-size:15px; margin-bottom:4px; }
+  .step p{ margin:0; color:var(--paper-dim); font-size:13.5px; }
+
+  .stat-band{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--ink-line); border:1px solid var(--ink-line); border-radius:var(--radius); overflow:hidden; }
+  .stat-band div{ background:var(--ink-raised); padding:16px 10px; text-align:center; }
+  .stat-band .n{ font-family:var(--mono); font-size:20px; font-weight:700; color:var(--paper); display:block; }
+  .stat-band .l{ font-size:10.5px; color:var(--paper-dim); margin-top:2px; }
+
+  .track-chip{ display:inline-flex; align-items:center; padding:8px 14px; border:1px solid var(--ink-line); border-radius:999px; font-size:12.5px; margin:0 8px 8px 0; color:var(--paper-dim); }
+
+  .reassure{ border-left:2px solid var(--lamp); padding-left:14px; }
+  .reassure h3{ font-size:14.5px; margin-bottom:4px; }
+  .reassure p{ margin:0; font-size:13.5px; color:var(--paper-dim); }
+
+  .quote{ font-size:15px; line-height:1.5; }
+  .quote-by{ margin-top:10px; font-family:var(--mono); font-size:12px; color:var(--paper-dim); }
+
+  .sticky-cta{
+    position:fixed; left:0; right:0; bottom:0; max-width:var(--maxw); margin:0 auto;
+    padding:14px 20px calc(14px + env(safe-area-inset-bottom));
+    background:linear-gradient(0deg, var(--ink) 55%, transparent);
+    z-index:30;
+  }
+  .sticky-cta .hint{ text-align:center; font-size:11px; color:var(--paper-dim); margin-top:8px; }
+  footer{ padding:24px 20px 140px; color:var(--paper-dim); font-size:12px; }
+  footer a{ text-decoration:none; color:var(--paper-dim); }
+</style>
+</head>
+<body>
+<div class="shell landing-shell">
+
+  <div class="topbar">
+    <a class="brand" href="/"><span class="dot"></span> ABTalks</a>
+    <a href="/dashboard" class="pill">Already building? →</a>
+  </div>
+
+  <section class="hero">
+    <span class="eyebrow">60-day build challenge · for students</span>
+    <h1>Show up and build. <span>Every single day.</span></h1>
+    <p>Pick a track, ship something small daily, and prove it with a GitHub commit and a LinkedIn post. In 60 days you don't have a resume line — you have a public log recruiters can actually check.</p>
+
+    <div class="strip-hero">
+      <div class="strip" id="heroStrip"></div>
+      <div class="strip-caption"><span>Day 1</span><span>this is what 60 days of showing up looks like</span><span>Day 60</span></div>
+    </div>
+  </section>
+
+  <section class="section stack">
+    <div class="stat-band">
+      <div><span class="n">1,240</span><span class="l">students this cohort</span></div>
+      <div><span class="n">60</span><span class="l">days, one track</span></div>
+      <div><span class="n">2</span><span class="l">proofs per day</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="eyebrow">How it works</span>
+    <div class="steps" style="margin-top:10px;">
+      <div class="step"><div class="num">01</div><div><h3>Pick a track</h3><p>Full-Stack Web, AI/ML, DSA, or Open Source — one task a day, sized for a college night.</p></div></div>
+      <div class="step"><div class="num">02</div><div><h3>Build the day's task</h3><p>Short brief, clear scope. Usually 30–60 minutes, meant to fit after class.</p></div></div>
+      <div class="step"><div class="num">03</div><div><h3>Submit your proof</h3><p>Link the GitHub commit and the LinkedIn post. That's what keeps your streak public and honest.</p></div></div>
+      <div class="step"><div class="num">04</div><div><h3>Keep the streak alive</h3><p>Your progress compounds into a track record — visible to recruiters, not buried in a private repo.</p></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="eyebrow">Tracks</span>
+    <div style="margin-top:10px;">
+      <span class="track-chip">Full-Stack Web</span>
+      <span class="track-chip">AI / ML</span>
+      <span class="track-chip">DSA</span>
+      <span class="track-chip">Open Source</span>
+    </div>
+  </section>
+
+  <section class="section card stack">
+    <div class="reassure">
+      <h3>Life happens. One missed day won't erase 11 good ones.</h3>
+      <p>Every student gets 2 <strong>streak freezes</strong> across the 60 days. Miss a day, and a freeze quietly covers it — your streak stays intact and the day just shows as "recovered," not failed.</p>
+    </div>
+  </section>
+
+  <section class="section card">
+    <p class="quote">"I stopped saying I'm 'learning React' and started linking 47 days of commits instead. That's what got me the shortlist call."</p>
+    <p class="quote-by">— Rohan K., final-year, NIT Trichy · Full-Stack track, Cohort 3</p>
+  </section>
+
+  <footer>
+    <div class="row" style="margin-bottom:10px;">
+      <a href="#">About</a>&nbsp;·&nbsp;<a href="#">Tracks</a>&nbsp;·&nbsp;<a href="#">FAQ</a>
+    </div>
+    No cost to join. No credit card. Just a GitHub and a LinkedIn you're willing to post on.
+  </footer>
+</div>
+
+<div class="sticky-cta">
+  <a href="/dashboard" class="btn btn-primary">Start Day 1 — it's free</a>
+  <div class="hint">Takes under a minute · mock demo, no signup required</div>
+</div>
+
+<script>
+  // Signature hero element: a commit-strip that fills in on load,
+  // echoing the exact mechanic (streak of daily proofs) the product runs on.
+  const strip = document.getElementById('heroStrip');
+  const total = 60, states = [];
+  for (let i=0;i<total;i++){
+    const r = Math.random();
+    states.push(r < 0.78 ? 'done' : (r < 0.85 ? 'frozen' : 'upcoming'));
+  }
+  states.forEach((s,i)=>{
+    const c = document.createElement('div');
+    c.className = 'cell';
+    strip.appendChild(c);
+    setTimeout(()=>{ c.classList.add(s); }, i*14);
+  });
+</script>
+</body>
+</html>
